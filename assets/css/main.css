@@ -1,23 +1,26 @@
-/* Catan Strategy Group — design tokens (from the Roster design handoff, verbatim) */
+/* Catan Strategy Group — design tokens (light eggshell theme) */
 :root {
-  --color-bg: #0b1a2e;
-  --color-surface: #16253c;
-  --color-text: #f4f1ea;
-  --color-accent: #c39547;
-  --color-accent-2: #e8c87a;
-  --color-accent-hover: #d1a559;
-  --color-accent-active: #b8893a;
-  --color-link: #e2bd77;
-  --color-neutral-600: #8d99ab;
-  --color-neutral-700: #a8b2c2;
-  --color-neutral-800: #c8d0da;
-  --rule-faint: rgba(244, 241, 234, 0.09);
-  --rule: rgba(244, 241, 234, 0.14);
-  --rule-strong: rgba(244, 241, 234, 0.22);
-  --gold-rule: rgba(195, 149, 71, 0.45);
-  --gold-rule-dim: rgba(195, 149, 71, 0.16);
-  --row-hover: rgba(244, 241, 234, 0.03);
-  --selection: rgba(195, 149, 71, 0.35);
+  --color-bg: #f7f4ee;
+  --color-surface: #fffdf9;
+  --color-text: #1b1b1b;
+  --color-blue: #1f3a5f;
+  --color-blue-hover: #2b4d7a;
+  --color-blue-active: #152b47;
+  /* Two golds: the bright one fails contrast as text on eggshell, so it's
+     reserved for rules, bars and markers; text uses the deeper one. */
+  --color-accent: #b0843a;
+  --color-accent-2: #8f6317;
+  --color-link: var(--color-blue);
+  --color-neutral-600: #6b6860;
+  --color-neutral-700: #57544d;
+  --color-neutral-800: #36342f;
+  --rule-faint: rgba(27, 27, 27, 0.07);
+  --rule: rgba(27, 27, 27, 0.12);
+  --rule-strong: rgba(27, 27, 27, 0.2);
+  --gold-rule: rgba(176, 132, 58, 0.55);
+  --gold-rule-dim: rgba(176, 132, 58, 0.2);
+  --row-hover: rgba(31, 58, 95, 0.04);
+  --selection: rgba(176, 132, 58, 0.28);
   --font-heading: "Source Serif 4", Georgia, serif;
   --font-body: "Source Serif 4", Georgia, serif;
 }
@@ -71,12 +74,12 @@ a:hover { color: var(--color-accent-2); }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-right: auto;
-  color: var(--color-text);
+  color: var(--color-blue);
 }
 .masthead nav { display: flex; gap: clamp(16px, 4vw, 32px); flex-wrap: wrap; }
 .masthead a.microlabel { color: var(--color-neutral-700); }
 .masthead a.microlabel:hover { color: var(--color-accent-2); }
-.standing { color: var(--color-accent); }
+.standing { color: var(--color-accent-2); }
 .masthead .phone { color: var(--color-neutral-700); }
 .masthead .phone:hover { color: var(--color-accent-2); }
 
@@ -85,7 +88,8 @@ a:hover { color: var(--color-accent-2); }
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: clamp(32px, 6vw, 96px);
-  padding: clamp(24px, 3vw, 48px) 0;
+  padding-top: clamp(24px, 3vw, 48px);
+  padding-bottom: clamp(24px, 3vw, 48px);
   align-items: center;
 }
 .hero h1 {
@@ -105,7 +109,7 @@ a:hover { color: var(--color-accent-2); }
   line-height: 1.45;
   letter-spacing: 0.002em;
   max-width: 32ch;
-  color: var(--color-accent-2);
+  color: var(--color-blue);
 }
 .hero p.standfirst {
   margin: clamp(24px, 3vw, 40px) 0 0;
@@ -117,7 +121,7 @@ a:hover { color: var(--color-accent-2); }
 .figures { display: grid; gap: clamp(20px, 3vw, 30px); }
 .seat { position: relative; border-left: 1px solid var(--gold-rule); padding: 4px 0 4px 18px; }
 .seat-value { margin: 6px 0 0; font-family: var(--font-heading); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
-.seat-value.status-value { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.25; color: var(--color-accent); white-space: nowrap; }
+.seat-value.status-value { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.25; color: var(--color-accent-2); white-space: nowrap; }
 .seat-live { border-left-color: var(--gold-rule-dim); }
 .seat-live::after {
   content: "";
@@ -204,7 +208,7 @@ h2 {
   color: var(--color-text);
 }
 .quad p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--color-neutral-800); }
-.quad-n { font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent); }
+.quad-n { font-size: 11px; letter-spacing: 0.2em; color: var(--color-accent-2); }
 
 /* Mandate flip cards */
 .mandate-card {
@@ -316,7 +320,8 @@ h2 {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 88px);
-  padding: clamp(48px, 8vw, 120px) 0;
+  padding-top: clamp(48px, 8vw, 120px);
+  padding-bottom: clamp(48px, 8vw, 120px);
 }
 .enquire h2 { font-size: clamp(24px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; }
 .enquire .lede { font-size: 14px; color: var(--color-neutral-800); max-width: 40ch; margin: clamp(16px, 2vw, 24px) 0; }
@@ -341,13 +346,13 @@ label {
   padding: 11px 12px;
   width: 100%;
 }
-.input::placeholder { color: rgba(244, 241, 234, 0.4); }
+.input::placeholder { color: rgba(27, 27, 27, 0.4); }
 .input:hover { border-color: var(--gold-rule); }
 textarea.input { min-height: 96px; resize: vertical; }
-select.input { color-scheme: dark; }
+select.input { color-scheme: light; }
 select.input option { color: var(--color-text); background: var(--color-surface); }
 .btn-primary {
-  background: var(--color-accent);
+  background: var(--color-blue);
   color: var(--color-bg);
   border: none;
   border-radius: 2px;
@@ -359,8 +364,8 @@ select.input option { color: var(--color-text); background: var(--color-surface)
   cursor: pointer;
   font-family: var(--font-body);
 }
-.btn-primary:hover { background: var(--color-accent-hover); }
-.btn-primary:active { background: var(--color-accent-active); }
+.btn-primary:hover { background: var(--color-blue-hover); }
+.btn-primary:active { background: var(--color-blue-active); }
 .btn-primary:disabled { opacity: 0.6; cursor: default; }
 .fineprint { font-size: 12px; color: var(--color-neutral-700); margin: 0; }
 .form-status { font-size: 14px; margin: 0; }
@@ -381,7 +386,8 @@ footer.site-footer {
   display: flex;
   flex-wrap: wrap;
   gap: 14px 40px;
-  padding: 26px 0 44px;
+  padding-top: 26px;
+  padding-bottom: 44px;
   border-top: 1px solid var(--rule);
 }
 footer.site-footer .push-right { margin-left: auto; }
