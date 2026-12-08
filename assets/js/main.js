@@ -102,7 +102,11 @@ async function hydrateHeroFigures() {
 
   if (occupiedEl) occupiedEl.textContent = String(occupied).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
   if (reviewEl) reviewEl.textContent = status.next_review || '—';
-  if (standingEl) standingEl.textContent = occupied >= total ? 'Not Accepting Projects' : 'Accepting Projects';
+  // `standing` lets the status be set by hand (e.g. closed until a date);
+  // without it the status follows the seat count.
+  if (standingEl) {
+    standingEl.textContent = status.standing || (occupied >= total ? 'Not Accepting Projects' : 'Accepting Projects');
+  }
 }
 
 function wireWaitlistForm() {
@@ -134,7 +138,7 @@ function wireWaitlistForm() {
 
       form.reset();
       if (statusEl) {
-        statusEl.textContent = 'Received. Entries are reviewed in the order received — a principal will reply within one business day.';
+        statusEl.textContent = 'Received. Rex Barr Jr. reviews all entries, and you will get a reply by email.';
         statusEl.className = 'form-status success';
       }
     } catch (err) {

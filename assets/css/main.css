@@ -18,7 +18,6 @@
   --rule: rgba(27, 27, 27, 0.12);
   --rule-strong: rgba(27, 27, 27, 0.2);
   --gold-rule: rgba(176, 132, 58, 0.55);
-  --gold-rule-dim: rgba(176, 132, 58, 0.2);
   --row-hover: rgba(31, 58, 95, 0.04);
   --selection: rgba(176, 132, 58, 0.28);
   --font-heading: "Source Serif 4", Georgia, serif;
@@ -121,22 +120,7 @@ a:hover { color: var(--color-accent-2); }
 .figures { display: grid; gap: clamp(20px, 3vw, 30px); }
 .seat { position: relative; border-left: 1px solid var(--gold-rule); padding: 4px 0 4px 18px; }
 .seat-value { margin: 6px 0 0; font-family: var(--font-heading); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
-.seat-value.status-value { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.25; color: var(--color-accent-2); white-space: nowrap; }
-.seat-live { border-left-color: var(--gold-rule-dim); }
-.seat-live::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: 0;
-  width: 1px;
-  height: 34%;
-  background: var(--color-accent-2);
-  animation: seat-scan 2.8s ease-in-out infinite;
-}
-@keyframes seat-scan {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(194%); }
-}
+.seat-value.status-value { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.25; color: var(--color-accent-2); }
 
 /* Section shell */
 section { padding: clamp(24px, 3vw, 48px) 0; }
@@ -276,11 +260,6 @@ h2 {
 }
 
 /* Who we consider — the "gate" */
-.glow-head { animation: gold-breathe 7s ease-in-out infinite; }
-@keyframes gold-breathe {
-  0%, 100% { color: var(--color-text); }
-  50% { color: var(--color-accent-2); }
-}
 .gate {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -309,9 +288,6 @@ h2 {
 .gate.revealed li:nth-child(4) { transition-delay: 360ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .seat-live::after { animation: none; }
-  .seat-live { border-left-color: var(--gold-rule); }
-  .glow-head { animation: none; color: var(--color-text); }
   .gate li { opacity: 1; transform: none; transition: none; }
 }
 
