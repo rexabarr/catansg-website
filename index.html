@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catan Strategy Group</title>
 <meta name="description" content="We create and execute the plan to reach your goal. Staffing, systems, exit preparation, community persuasion, and revenue generation, up to seven projects at a time.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "297085e4953f4850bd93b36ed565a3b2"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="masthead shell">
   <span class="wordmark">Catan Strategy Group</span>
@@ -23,7 +22,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 
   <!-- Hero -->
   <section class="shell hero">
@@ -90,7 +89,7 @@
   <section class="shell" id="mandates">
     <p class="microlabel">The Core Five</p>
     <div class="quad">
-      <div class="mandate-card">
+      <div class="mandate-card" tabindex="0" role="button" aria-expanded="false" aria-label="Staffing: show description">
         <div class="mandate-card-inner">
           <div class="mandate-card-face mandate-card-front">
             <p class="quad-n">01</p>
@@ -101,7 +100,7 @@
           </div>
         </div>
       </div>
-      <div class="mandate-card">
+      <div class="mandate-card" tabindex="0" role="button" aria-expanded="false" aria-label="Systems: show description">
         <div class="mandate-card-inner">
           <div class="mandate-card-face mandate-card-front">
             <p class="quad-n">02</p>
@@ -112,7 +111,7 @@
           </div>
         </div>
       </div>
-      <div class="mandate-card">
+      <div class="mandate-card" tabindex="0" role="button" aria-expanded="false" aria-label="Exit Prep: show description">
         <div class="mandate-card-inner">
           <div class="mandate-card-face mandate-card-front">
             <p class="quad-n">03</p>
@@ -123,7 +122,7 @@
           </div>
         </div>
       </div>
-      <div class="mandate-card">
+      <div class="mandate-card" tabindex="0" role="button" aria-expanded="false" aria-label="Community Persuasion: show description">
         <div class="mandate-card-inner">
           <div class="mandate-card-face mandate-card-front">
             <p class="quad-n">04</p>
@@ -134,7 +133,7 @@
           </div>
         </div>
       </div>
-      <div class="mandate-card">
+      <div class="mandate-card" tabindex="0" role="button" aria-expanded="false" aria-label="Revenue Generation: show description">
         <div class="mandate-card-inner">
           <div class="mandate-card-face mandate-card-front">
             <p class="quad-n">05</p>
@@ -247,7 +246,7 @@
         <textarea class="input" id="f-why" name="why_now"></textarea>
       </div>
       <button class="btn-primary" type="submit">Request our help</button>
-      <p class="fineprint">Rex Barr Jr. reviews all entries.</p>
+      <p class="fineprint">Rex Barr Jr. reviews all entries. By sending this, you agree we may store your details and contact you about your enquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
       <p class="form-status" role="status"></p>
     </form>
   </section>
@@ -260,7 +259,7 @@
   <span class="microlabel push-right"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/assets/js/supabase.js"></script>
 <script src="/assets/js/supabase-client.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>

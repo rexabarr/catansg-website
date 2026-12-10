@@ -17,6 +17,9 @@
   --rule-faint: rgba(27, 27, 27, 0.07);
   --rule: rgba(27, 27, 27, 0.12);
   --rule-strong: rgba(27, 27, 27, 0.2);
+  /* Form borders are UI controls, so they need 3:1 against the page
+     (WCAG 1.4.11); the decorative --rule above is far too faint for that. */
+  --rule-field: #8a877f;
   --gold-rule: rgba(176, 132, 58, 0.55);
   --row-hover: rgba(31, 58, 95, 0.04);
   --selection: rgba(176, 132, 58, 0.28);
@@ -39,7 +42,19 @@ html, body {
 a { color: var(--color-link); text-decoration: none; }
 a:hover { color: var(--color-accent-2); }
 
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: -9999px;
+  z-index: 10;
+  background: var(--color-blue);
+  color: var(--color-bg);
+  padding: 10px 16px;
+  border-radius: 2px;
+}
+.skip-link:focus { left: 8px; }
 
 .shell {
   max-width: 1280px;
@@ -210,6 +225,9 @@ h2 {
 .mandate-card.flipped .mandate-card-inner {
   transform: rotateY(180deg);
 }
+/* The description only exists on the back face, so keyboard users need
+   Enter/Space to flip it (see setUpMandateCards) or they cannot read it. */
+.mandate-card:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 4px; }
 .mandate-card-face {
   position: absolute;
   inset: 0;
@@ -225,6 +243,7 @@ h2 {
   transition: border-color 0.3s ease;
 }
 .mandate-card:hover .mandate-card-face,
+.mandate-card:focus-visible .mandate-card-face,
 .mandate-card.flipped .mandate-card-face {
   border-color: var(--gold-rule);
 }
@@ -314,7 +333,7 @@ label {
 }
 .input, select.input, textarea.input {
   background: var(--color-surface);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--rule-field);
   border-radius: 2px;
   color: var(--color-text);
   font-family: var(--font-body);
@@ -322,7 +341,7 @@ label {
   padding: 11px 12px;
   width: 100%;
 }
-.input::placeholder { color: rgba(27, 27, 27, 0.4); }
+.input::placeholder { color: var(--color-neutral-700); }
 .input:hover { border-color: var(--gold-rule); }
 textarea.input { min-height: 96px; resize: vertical; }
 select.input { color-scheme: light; }

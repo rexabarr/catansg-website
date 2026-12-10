@@ -10,8 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function setUpMandateCards() {
   document.querySelectorAll('.mandate-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      card.classList.toggle('flipped');
+    const toggle = () => {
+      const flipped = card.classList.toggle('flipped');
+      card.setAttribute('aria-expanded', String(flipped));
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
     });
   });
 }
