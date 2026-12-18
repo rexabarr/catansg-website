@@ -141,6 +141,20 @@ a:hover { color: var(--color-accent-2); }
 .seat-value { margin: 6px 0 0; font-family: var(--font-heading); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
 .seat-value.status-value { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.25; color: var(--color-accent-2); }
 
+/* Odometer. Each digit is a window onto a 0-9 strip that rolls to its
+   number; the strips are staggered so the figure settles left to right. */
+.odo { display: inline-flex; align-items: flex-start; line-height: 1; }
+.odo-slot { display: inline-block; height: 1em; overflow: hidden; }
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.odo-strip > span { height: 1em; }
+@media (prefers-reduced-motion: reduce) {
+  .odo-strip { transition: none; }
+}
+
 /* Section shell */
 section { padding: clamp(24px, 3vw, 48px) 0; }
 .section-head {
@@ -197,22 +211,29 @@ h2 {
   text-transform: none;
   color: var(--color-accent-2);
 }
-/* Two cards and a third of the next, so there is always something to
-   reach for. Scrolls sideways; the sliver is the only affordance needed. */
+/* Depth carousel. The card nearest the middle is full size and sharp;
+   its neighbours shrink, blur and fade with distance. The side padding
+   is what lets the first and last card reach the middle. */
 .quad {
+  /* An explicit card width, because a percentage flex-basis would resolve
+     against the content box that the side padding has already shrunk. */
+  --card-w: clamp(280px, 34vw, 430px);
   display: flex;
-  gap: 3%;
+  gap: 24px;
   margin-top: clamp(28px, 3.5vw, 44px);
   border-top: 1px solid var(--rule);
-  padding-top: clamp(26px, 3vw, 40px);
-  padding-bottom: 16px;
+  padding-top: clamp(34px, 4vw, 52px);
+  padding-bottom: clamp(34px, 4vw, 52px);
+  /* Enough room either side for the first and last card to reach the middle. */
+  padding-inline: calc(50% - var(--card-w) / 2);
   overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
+.quad::-webkit-scrollbar { display: none; }
 .quad > .mandate-card {
-  flex: 0 0 40%;
-  scroll-snap-align: start;
+  flex: 0 0 var(--card-w);
+  scroll-snap-align: center;
 }
 .quad h3 {
   margin: 14px 0 0;
@@ -227,13 +248,10 @@ h2 {
 /* Mandate flip cards */
 .mandate-card {
   perspective: 1400px;
-  height: clamp(190px, 20vw, 230px);
-  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s ease;
+  height: clamp(230px, 22vw, 260px);
+  /* setUpMandateCards writes transform, filter and opacity per frame. */
+  transition: transform 0.3s ease-out, filter 0.3s ease-out, opacity 0.3s ease-out;
 }
-/* Choosing a card lifts it and drops everything else back, so only the
-   one being read holds attention. */
-.quad.has-choice .mandate-card { opacity: 0.3; }
-.quad.has-choice .mandate-card.chosen { opacity: 1; transform: scale(1.06); }
 .mandate-card-inner {
   position: relative;
   width: 100%;
@@ -258,7 +276,7 @@ h2 {
   justify-content: center;
   padding: clamp(20px, 2.4vw, 28px);
   border: 1px solid var(--rule);
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--color-surface);
   transition: border-color 0.3s ease;
 }
@@ -486,11 +504,17 @@ footer.site-footer .push-right { margin-left: auto; }
 @media (max-width: 640px) {
   /* Mandate cards were sized for a multi-column grid; stacked full-width
      at this size the fixed desktop height reads as mostly empty space. */
-  .mandate-card { height: clamp(160px, 46vw, 190px); }
+  /* Tall enough for the longest description without an inner scrollbar:
+     a phone card is roughly a third the width, so the same text runs to
+     about twice as many lines. */
+  /* Taller here: the card is about half the desktop width, so the same
+     description runs to roughly twice as many lines. */
+  .mandate-card { height: 330px; }
   .mandate-card-face { overflow-y: auto; }
-  /* One card and a sliver of the next: 40% would be unreadable here. */
-  .quad > .mandate-card { flex: 0 0 78%; }
-  .quad { gap: 5%; }
+  /* Narrow enough that the next card always peeks in, which is the only
+     cue that there is more to swipe to. The track is the section width
+     less its side padding, not the full viewport. */
+  .quad { --card-w: 58vw; gap: 14px; }
 
   /* Mobile text wraps to 3 lines per item, but the ticker's height assumed
      2-line desktop items, so the last visible item was clipped mid-sentence.

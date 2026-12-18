@@ -140,22 +140,53 @@ function setUpMandateCards() {
   const cards = Array.from(document.querySelectorAll('.mandate-card'));
   if (!track || !cards.length) return;
 
-  function clear() {
+  const MIN_SCALE = 0.82;
+  const MAX_BLUR = 3.5;
+  const MIN_OPACITY = 0.45;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let frame = null;
+
+  function paintDepth() {
+    frame = null;
+    // Rects rather than offsetLeft: offsetLeft is measured from the nearest
+    // positioned ancestor, which is not the scroll container, so the centre
+    // never actually reaches zero distance.
+    const box = track.getBoundingClientRect();
+    const mid = box.left + box.width / 2;
+    cards.forEach((card) => {
+      // How far this card sits from the middle, as a fraction of the
+      // distance at which it should be fully shrunk.
+      const rect = card.getBoundingClientRect();
+      const away = Math.min(Math.abs(rect.left + rect.width / 2 - mid) / (box.width / 2), 1);
+      const lift = card.classList.contains('chosen') ? 1.04 : 1;
+      card.style.transform = 'scale(' + (1 - (1 - MIN_SCALE) * away) * lift + ')';
+      // Snap a hair's-breadth blur to none: the centred card should carry
+      // no filter at all rather than a sub-pixel one that still composites.
+      card.style.filter = away < 0.01 ? '' : 'blur(' + MAX_BLUR * away + 'px)';
+      card.style.opacity = 1 - (1 - MIN_OPACITY) * away;
+      card.classList.toggle('is-centre', away < 0.2);
+    });
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paintDepth);
+  }
+
+  function choose(card) {
+    const already = card.classList.contains('chosen');
     cards.forEach((c) => {
       c.classList.remove('chosen');
       c.setAttribute('aria-expanded', 'false');
     });
-    track.classList.remove('has-choice');
-  }
-
-  function choose(card) {
-    const alreadyChosen = card.classList.contains('chosen');
-    clear();
-    if (alreadyChosen) return;
+    if (already) {
+      schedule();
+      return;
+    }
     card.classList.add('chosen');
     card.setAttribute('aria-expanded', 'true');
-    track.classList.add('has-choice');
-    card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    card.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    schedule();
   }
 
   cards.forEach((card) => {
@@ -166,14 +197,22 @@ function setUpMandateCards() {
         choose(card);
       }
     });
+    // Tabbing to a card scrolls it in; keep the depth in step.
+    card.addEventListener('focus', schedule);
   });
 
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.mandate-card')) clear();
-  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') clear();
+    if (e.key !== 'Escape') return;
+    cards.forEach((c) => {
+      c.classList.remove('chosen');
+      c.setAttribute('aria-expanded', 'false');
+    });
+    schedule();
   });
+
+  track.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  paintDepth();
 }
 
 function setUpProofAutoScroll() {
@@ -263,6 +302,50 @@ function setUpGateReveal() {
   groups.forEach((g) => observer.observe(g));
 }
 
+function rollOdometer(el, text) {
+  // role="img" plus the label stops a screen reader reading the 0-9 strips.
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', text);
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = text;
+    return;
+  }
+
+  el.textContent = '';
+  el.classList.add('odo');
+  let digitIndex = 0;
+
+  Array.from(text).forEach((ch) => {
+    if (!/\d/.test(ch)) {
+      const fixed = document.createElement('span');
+      fixed.textContent = ch;
+      if (ch === ' ') fixed.style.whiteSpace = 'pre';
+      el.append(fixed);
+      return;
+    }
+
+    const slot = document.createElement('span');
+    slot.className = 'odo-slot';
+    const strip = document.createElement('span');
+    strip.className = 'odo-strip';
+    for (let d = 0; d <= 9; d++) {
+      const digit = document.createElement('span');
+      digit.textContent = String(d);
+      strip.append(digit);
+    }
+    slot.append(strip);
+    el.append(slot);
+
+    const stagger = digitIndex * 110;
+    digitIndex += 1;
+    requestAnimationFrame(() => {
+      strip.style.transitionDelay = stagger + 'ms';
+      strip.style.transform = 'translateY(-' + Number(ch) * 10 + '%)';
+    });
+  });
+}
+
 async function hydrateHeroFigures() {
   const occupiedEl = document.querySelector('[data-seats-occupied]');
   const reviewEl = document.querySelector('[data-next-review]');
@@ -275,7 +358,9 @@ async function hydrateHeroFigures() {
   const occupied = status.seats_occupied;
   const total = status.seats_total;
 
-  if (occupiedEl) occupiedEl.textContent = String(occupied).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+  if (occupiedEl) {
+    rollOdometer(occupiedEl, String(occupied).padStart(2, '0') + ' / ' + String(total).padStart(2, '0'));
+  }
   if (reviewEl) reviewEl.textContent = status.next_review || '—';
   // `standing` lets the status be set by hand (e.g. closed until a date);
   // without it the status follows the seat count.
