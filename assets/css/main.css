@@ -478,6 +478,13 @@ footer.site-footer .push-right { margin-left: auto; }
 
   /* A little breathing room when the nav wraps to a second line. */
   .masthead nav { row-gap: 10px; }
+
+  /* The Retained column is hidden at this width, so the sentence promising
+     it would point at data that is not on the page. */
+  .wide-only { display: none; }
+
+  /* Comfortable thumb target. */
+  .btn-primary { padding: 15px 24px; }
 }
 
 /* Simple page header used on privacy/terms/blog index/article pages */

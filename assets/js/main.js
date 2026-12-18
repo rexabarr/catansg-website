@@ -84,30 +84,44 @@ function setUpSentenceForm() {
 
     const field = step.querySelector('.sf-field');
     if (field) sizeField(field);
-    if (moveFocus && field) {
-      setTimeout(() => field.focus({ preventScroll: true }), words.length * SF_STAGGER);
-    }
+    // Focus moves at once rather than after the words finish arriving: the
+    // step is revealed by a blur, so waiting means stealing focus back from
+    // wherever the browser has already sent it.
+    if (moveFocus && field) field.focus({ preventScroll: true });
   }
 
-  function advance(step) {
+  function advance(step, moveFocus) {
     const next = steps[steps.indexOf(step) + 1];
-    if (next) reveal(next, true);
+    if (next) reveal(next, moveFocus);
   }
 
   steps.forEach((step) => {
     const field = step.querySelector('.sf-field');
     if (!field) return;
-    if (field.tagName === 'SELECT') {
-      field.addEventListener('change', () => advance(step));
-    } else if (field.tagName !== 'TEXTAREA') {
-      field.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
+
+    // Tab is the one blur we should follow: the next blank does not exist
+    // yet when Tab is pressed, so the browser sends focus past the form.
+    let tabbingForward = false;
+
+    field.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        tabbingForward = !e.shiftKey;
+        return;
+      }
+      if (e.key === 'Enter' && field.tagName !== 'TEXTAREA') {
         e.preventDefault();
-        advance(step);
-      });
+        advance(step, true);
+      }
+    });
+
+    if (field.tagName === 'SELECT') {
+      field.addEventListener('change', () => advance(step, true));
     }
-    // Blur also advances, so tabbing or clicking away never dead-ends.
-    field.addEventListener('blur', () => advance(step));
+
+    field.addEventListener('blur', () => {
+      advance(step, tabbingForward);
+      tabbingForward = false;
+    });
   });
 
   reveal(steps[0], false);
@@ -163,14 +177,23 @@ function setUpProofAutoScroll() {
     return;
   }
 
-  // Runs continuously, never pauses -- a ticker, not an interactive scroll area.
+  // Anything that moves on its own for more than five seconds needs a way to
+  // stop it (WCAG 2.2.2). Hovering or focusing the list pauses it.
+  let paused = false;
+  el.tabIndex = 0;
+  el.setAttribute('role', 'group');
+  el.setAttribute('aria-label', 'Recent accomplishments, scrolling. Hover or focus to pause.');
+  ['mouseenter', 'focusin'].forEach((e) => el.addEventListener(e, () => { paused = true; }));
+  ['mouseleave', 'focusout'].forEach((e) => el.addEventListener(e, () => { paused = false; }));
+
+  // Runs continuously otherwise -- a ticker, not an interactive scroll area.
   // Position is tracked in `pos`, not read back from scrollTop: some browsers
   // round scrollTop to whole pixels, which silently eats a sub-pixel-per-frame
   // increment (0.2px += 0.2px rounds right back to the same integer forever).
   let pos = 0;
   function step() {
     const loopPoint = track.offsetHeight; // height of one copy of the list
-    if (loopPoint > 0) {
+    if (loopPoint > 0 && !paused) {
       pos += 0.2;
       if (pos >= loopPoint) pos -= loopPoint;
       el.scrollTop = pos;
@@ -255,6 +278,9 @@ function wireWaitlistForm() {
       if (!res.ok) throw new Error('Request failed');
 
       form.reset();
+      // Reset empties the values but leaves each blank at the width of what
+      // was typed, so re-measure them.
+      form.querySelectorAll('.sf-field').forEach((f) => f.dispatchEvent(new Event('input')));
       if (statusEl) {
         statusEl.textContent = 'Received. Rex Barr Jr. reviews all entries, and you will get a reply by email.';
         statusEl.className = 'form-status success';
