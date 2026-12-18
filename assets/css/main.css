@@ -215,6 +215,36 @@ h2 {
 /* Depth carousel. The card nearest the middle is full size and sharp;
    its neighbours shrink, blur and fade with distance. The side padding
    is what lets the first and last card reach the middle. */
+/* A mouse wheel scrolls the page, not a horizontal track, and the
+   scrollbar is hidden, so without these the later cards are unreachable
+   with a mouse. */
+.quad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.quad-nav { display: flex; gap: 8px; }
+.quad-arrow {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-blue);
+  background: var(--color-surface);
+  border: 1px solid var(--rule-field);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.quad-arrow:hover:not(:disabled) { background: var(--color-blue); color: var(--color-bg); border-color: var(--color-blue); }
+.quad-arrow:disabled { opacity: 0.3; cursor: default; }
+
 .quad {
   /* An explicit card width, because a percentage flex-basis would resolve
      against the content box that the side padding has already shrunk. */
@@ -509,13 +539,14 @@ footer.site-footer .push-right { margin-left: auto; }
      a phone card is roughly a third the width, so the same text runs to
      about twice as many lines. */
   /* Taller here: the card is about half the desktop width, so the same
-     description runs to roughly twice as many lines. */
-  .mandate-card { height: 330px; }
+     description runs to roughly twice as many lines, and it is narrower
+     again below to leave a bigger piece of the next card showing. */
+  .mandate-card { height: 390px; }
   .mandate-card-face { overflow-y: auto; }
-  /* Narrow enough that the next card always peeks in, which is the only
-     cue that there is more to swipe to. The track is the section width
+  /* About a third of the next card stays in view, so it reads as a deck
+     to swipe rather than a single card. The track is the section width
      less its side padding, not the full viewport. */
-  .quad { --card-w: 58vw; gap: 14px; }
+  .quad { --card-w: 52vw; gap: 14px; }
 
   /* Mobile text wraps to 3 lines per item, but the ticker's height assumed
      2-line desktop items, so the last visible item was clipped mid-sentence.

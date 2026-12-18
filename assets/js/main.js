@@ -210,9 +210,38 @@ function setUpMandateCards() {
     schedule();
   });
 
-  track.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
+  const prev = document.querySelector('[data-carousel-prev]');
+  const next = document.querySelector('[data-carousel-next]');
+
+  function step() {
+    const card = cards[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return card + gap;
+  }
+
+  function updateArrows() {
+    if (!prev || !next) return;
+    const max = track.scrollWidth - track.clientWidth;
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= max - 1;
+  }
+
+  if (prev && next) {
+    const behavior = reduced ? 'auto' : 'smooth';
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+  }
+
+  track.addEventListener('scroll', () => {
+    schedule();
+    updateArrows();
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    schedule();
+    updateArrows();
+  });
   paintDepth();
+  updateArrows();
 }
 
 function setUpProofAutoScroll() {
