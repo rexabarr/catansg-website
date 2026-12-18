@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owners' Thoughts — Catan Strategy Group</title>
 <meta name="description" content="Practical, unfiltered advice for owner-operators — hiring, wealth, succession, and running the business.">
+<link rel="canonical" href="https://catansg.com/owners-thoughts/">
+<meta property="og:title" content="Owners' Thoughts — Catan Strategy Group">
+<meta property="og:description" content="Practical, unfiltered advice for owner-operators — hiring, wealth, succession, and running the business.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catansg.com/owners-thoughts/">
+<meta property="og:site_name" content="Catan Strategy Group">
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "297085e4953f4850bd93b36ed565a3b2"}'></script><!-- End Cloudflare Web Analytics -->
@@ -35,7 +41,7 @@
 </main>
 
 <footer class="site-footer shell">
-  <span class="microlabel">© 2026 Catan Strategy Group</span>
+  <span class="microlabel">© Catan Strategy Group</span>
   <span class="microlabel push-right"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
 </footer>
 
@@ -64,7 +70,7 @@
       .map(
         (post) => `
           <li>
-            <a class="title" href="/owners-thoughts/${post.slug}/">${escapeHtml(post.title)}</a>
+            <h2><a class="title" href="/owners-thoughts/${post.slug}/">${escapeHtml(post.title)}</a></h2>
             <div class="thoughts-meta microlabel">
               <span>${escapeHtml(post.tag)}</span>
               <span>${formatDate(post.published_at)}</span>

@@ -435,6 +435,7 @@ select.sf-field option { color: var(--color-text); background: var(--color-surfa
 .thoughts-list { list-style: none; margin: clamp(20px, 3vw, 34px) 0 0; padding: 0; display: grid; gap: clamp(22px, 3vw, 32px); }
 .thoughts-list li { border-top: 1px solid var(--rule-faint); padding-top: clamp(16px, 2vw, 22px); }
 .thoughts-list li:first-child { border-top: none; padding-top: 0; }
+.thoughts-list h2 { margin: 0; font-weight: 400; }
 .thoughts-list a.title { font-family: var(--font-heading); font-size: clamp(18px, 2vw, 24px); color: var(--color-text); }
 .thoughts-list a.title:hover { color: var(--color-accent-2); }
 .thoughts-meta { margin-top: 6px; }
