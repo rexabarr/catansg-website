@@ -5,8 +5,118 @@ document.addEventListener('DOMContentLoaded', () => {
   setUpProofAutoScroll();
   setUpMandateCards();
   hydrateHeroFigures();
+  setUpSentenceForm();
   wireWaitlistForm();
 });
+
+const SF_STAGGER = 70;
+
+function setUpSentenceForm() {
+  const form = document.querySelector('[data-sentence-form]');
+  if (!form) return;
+  const steps = Array.from(form.querySelectorAll('.sf-step'));
+  if (!steps.length) return;
+
+  steps.forEach((step) => {
+    const words = step.querySelector('.sf-words');
+    if (!words) return;
+    const parts = words.textContent.trim().split(/\s+/);
+    words.textContent = '';
+    parts.forEach((part, i) => {
+      const w = document.createElement('span');
+      w.className = 'sf-w';
+      w.textContent = part;
+      words.append(w);
+      if (i < parts.length - 1) words.append(document.createTextNode(' '));
+    });
+  });
+
+  // Hiding happens here rather than in the markup so that if this script
+  // never runs, the form is still a complete, usable form.
+  form.classList.add('sf-ready');
+
+  const mirror = document.createElement('span');
+  mirror.className = 'sf-mirror';
+  mirror.setAttribute('aria-hidden', 'true');
+  form.append(mirror);
+
+  function sizeField(el) {
+    if (el.tagName === 'TEXTAREA') return;
+    const cs = getComputedStyle(el);
+    mirror.style.fontFamily = cs.fontFamily;
+    mirror.style.fontSize = cs.fontSize;
+    mirror.style.fontWeight = cs.fontWeight;
+    mirror.style.fontStyle = el.value ? 'normal' : 'italic';
+    mirror.style.letterSpacing = cs.letterSpacing;
+    const selected = el.tagName === 'SELECT' ? el.options[el.selectedIndex] : null;
+    mirror.textContent = selected ? selected.text : el.value || el.placeholder || '';
+    // Just enough slack for the caret; more than this leaves a visible gap
+    // before the comma that follows the blank.
+    const room = el.tagName === 'SELECT' ? 26 : 5;
+    const max = form.clientWidth;
+    el.style.width = Math.min(Math.max(mirror.offsetWidth + room, 70), max) + 'px';
+  }
+
+  const fields = Array.from(form.querySelectorAll('.sf-field'));
+  fields.forEach((f) => {
+    sizeField(f);
+    f.addEventListener('input', () => sizeField(f));
+    f.addEventListener('change', () => sizeField(f));
+  });
+
+  const area = form.querySelector('.sf-field--area');
+  if (area) {
+    area.addEventListener('input', () => {
+      area.style.height = 'auto';
+      area.style.height = Math.max(area.scrollHeight, 90) + 'px';
+    });
+  }
+
+  function reveal(step, moveFocus) {
+    if (step.classList.contains('sf-on')) return;
+    step.classList.add('sf-on');
+
+    const words = Array.from(step.querySelectorAll('.sf-w'));
+    const rest = Array.from(step.querySelectorAll('.sf-field, .sf-tail'));
+    words.concat(rest).forEach((el, i) => {
+      el.style.animationDelay = i * SF_STAGGER + 'ms';
+    });
+
+    const field = step.querySelector('.sf-field');
+    if (field) sizeField(field);
+    if (moveFocus && field) {
+      setTimeout(() => field.focus({ preventScroll: true }), words.length * SF_STAGGER);
+    }
+  }
+
+  function advance(step) {
+    const next = steps[steps.indexOf(step) + 1];
+    if (next) reveal(next, true);
+  }
+
+  steps.forEach((step) => {
+    const field = step.querySelector('.sf-field');
+    if (!field) return;
+    if (field.tagName === 'SELECT') {
+      field.addEventListener('change', () => advance(step));
+    } else if (field.tagName !== 'TEXTAREA') {
+      field.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        advance(step);
+      });
+    }
+    // Blur also advances, so tabbing or clicking away never dead-ends.
+    field.addEventListener('blur', () => advance(step));
+  });
+
+  reveal(steps[0], false);
+
+  window.addEventListener('resize', () => fields.forEach(sizeField));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => fields.forEach(sizeField));
+  }
+}
 
 function setUpMandateCards() {
   document.querySelectorAll('.mandate-card').forEach((card) => {

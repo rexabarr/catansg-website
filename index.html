@@ -204,49 +204,63 @@
         <a href="tel:8323494739">(832) 349-4739</a>
       </div>
     </div>
-    <form class="card-form" id="waitlist-form">
-      <div class="field-row">
-        <div>
-          <label for="f-name">Name</label>
-          <input class="input" type="text" id="f-name" name="name" required>
-        </div>
-        <div>
-          <label for="f-business">Business</label>
-          <input class="input" type="text" id="f-business" name="business" required>
-        </div>
+    <form class="card-form" id="waitlist-form" data-sentence-form>
+      <p class="sentence">
+        <span class="sf-step">
+          <span class="sf-words">I'm</span>
+          <input class="sf-field" type="text" id="f-name" name="name" required autocomplete="name" aria-label="Your name" placeholder="your name"><span class="sf-tail">,</span>
+        </span>
+        <span class="sf-step">
+          <span class="sf-words">and I run</span>
+          <input class="sf-field" type="text" id="f-business" name="business" required autocomplete="organization" aria-label="Your business" placeholder="your business"><span class="sf-tail">.</span>
+        </span>
+        <span class="sf-step">
+          <span class="sf-words">We're in</span>
+          <select class="sf-field" id="f-sector" name="sector" required aria-label="Your industry">
+            <option value="" disabled selected>choose an industry</option>
+            <option value="Real Estate">real estate</option>
+            <option value="Logistics">logistics</option>
+            <option value="Education">education</option>
+            <option value="Health Care">health care</option>
+            <option value="Non Profits">non profits</option>
+            <option value="Politics">politics</option>
+            <option value="Home Services">home services</option>
+            <option value="Other">something else</option>
+          </select><span class="sf-tail">,</span>
+        </span>
+        <span class="sf-step">
+          <span class="sf-words">based in</span>
+          <input class="sf-field" type="text" id="f-location" name="location" aria-label="Where you are based" placeholder="city, country"><span class="sf-tail">.</span>
+        </span>
+        <span class="sf-step">
+          <span class="sf-words">I want help with</span>
+          <select class="sf-field" id="f-service" name="service" required aria-label="What you want help with">
+            <option value="" disabled selected>choose one</option>
+            <option value="Staffing">staffing</option>
+            <option value="Systems">systems</option>
+            <option value="Exit Prep">exit prep</option>
+            <option value="Community Persuasion">community persuasion</option>
+            <option value="Revenue Generation">revenue generation</option>
+            <option value="Not sure yet">something else</option>
+          </select><span class="sf-tail">.</span>
+        </span>
+        <span class="sf-step sf-step--block">
+          <span class="sf-words">Here's the issue:</span>
+          <textarea class="sf-field sf-field--area" id="f-why" name="why_now" rows="3" aria-label="The issue" placeholder="What is going on, and why it matters to get this done now."></textarea>
+        </span>
+        <span class="sf-step">
+          <span class="sf-words">Reach me at</span>
+          <input class="sf-field" type="email" id="f-email" name="email" required autocomplete="email" aria-label="Your email" placeholder="you@company.com"><span class="sf-tail">.</span>
+        </span>
+        <span class="sf-step">
+          <span class="sf-words">I heard about you from</span>
+          <input class="sf-field" type="text" id="f-referred" name="referred_by" aria-label="Who told you about us, optional" placeholder="someone, or skip this"><span class="sf-tail">.</span>
+        </span>
+      </p>
+      <div class="sf-step sf-step--footer">
+        <button class="btn-primary" type="submit">Request our help</button>
+        <p class="fineprint">Rex Barr Jr. reviews all entries. By sending this, you agree we may store your details and contact you about your enquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
       </div>
-      <div class="field-row">
-        <div>
-          <label for="f-sector">Industry</label>
-          <select class="input" id="f-sector" name="sector">
-            <option value="Real Estate">Real Estate</option>
-            <option value="Logistics">Logistics</option>
-            <option value="Education">Education</option>
-            <option value="Health Care">Health Care</option>
-            <option value="Non Profits">Non Profits</option>
-            <option value="Politics">Politics</option>
-            <option value="Home Services">Home Services</option>
-          </select>
-        </div>
-        <div>
-          <label for="f-location">Location</label>
-          <input class="input" type="text" id="f-location" name="location" placeholder="City, country">
-        </div>
-      </div>
-      <div>
-        <label for="f-email">Email</label>
-        <input class="input" type="email" id="f-email" name="email" required>
-      </div>
-      <div>
-        <label for="f-referred">Referred by</label>
-        <input class="input" type="text" id="f-referred" name="referred_by" placeholder="Name, or leave blank">
-      </div>
-      <div>
-        <label for="f-why">The Issue</label>
-        <textarea class="input" id="f-why" name="why_now"></textarea>
-      </div>
-      <button class="btn-primary" type="submit">Request our help</button>
-      <p class="fineprint">Rex Barr Jr. reviews all entries. By sending this, you agree we may store your details and contact you about your enquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
       <p class="form-status" role="status"></p>
     </form>
   </section>

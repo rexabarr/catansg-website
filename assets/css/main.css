@@ -367,6 +367,70 @@ select.input option { color: var(--color-text); background: var(--color-surface)
 .form-status.success { color: var(--color-accent-2); }
 .form-status.error { color: var(--color-neutral-800); }
 
+/* Sentence form — the enquiry reads as one sentence that writes itself */
+.sentence {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 2.1;
+}
+.sf-step { display: inline; }
+.sf-step--block,
+.sf-step--footer { display: block; }
+.sf-step--block { margin-top: 12px; }
+.sf-step--footer { margin-top: 8px; }
+.sf-field {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-blue);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--rule-field);
+  border-radius: 0;
+  padding: 0 2px;
+  min-width: 70px;
+  max-width: 100%;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.sf-field::placeholder { color: var(--color-neutral-700); font-style: italic; }
+.sf-field:hover { border-bottom-color: var(--color-blue); }
+.sf-field:focus { background: rgba(31, 58, 95, 0.06); border-bottom-color: var(--color-blue); }
+select.sf-field { cursor: pointer; color-scheme: light; }
+select.sf-field option { color: var(--color-text); background: var(--color-surface); }
+.sf-field--area {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  min-height: 90px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-field);
+  border-bottom-width: 2px;
+  border-radius: 2px;
+  background: var(--color-surface);
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.sf-mirror { position: absolute; top: -9999px; left: -9999px; visibility: hidden; white-space: pre; }
+
+/* The reveal. Only applied once the script runs, so without JavaScript the
+   whole form is simply visible and usable. */
+.sf-ready .sf-step { display: none; }
+.sf-ready .sf-step.sf-on { display: inline; }
+.sf-ready .sf-step--block.sf-on,
+.sf-ready .sf-step--footer.sf-on { display: block; }
+@keyframes sf-arrive { from { opacity: 0; } to { opacity: 1; } }
+.sf-ready .sf-step.sf-on .sf-w,
+.sf-ready .sf-step.sf-on .sf-field,
+.sf-ready .sf-step.sf-on .sf-tail {
+  opacity: 0;
+  animation: sf-arrive 260ms ease forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-ready .sf-step.sf-on .sf-w,
+  .sf-ready .sf-step.sf-on .sf-field,
+  .sf-ready .sf-step.sf-on .sf-tail { animation: none; opacity: 1; }
+}
+
 /* Owners' Thoughts preview — plain type list, no cards */
 .thoughts-list { list-style: none; margin: clamp(20px, 3vw, 34px) 0 0; padding: 0; display: grid; gap: clamp(22px, 3vw, 32px); }
 .thoughts-list li { border-top: 1px solid var(--rule-faint); padding-top: clamp(16px, 2vw, 22px); }
