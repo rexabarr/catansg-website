@@ -90,10 +90,11 @@ a:hover { color: var(--color-accent-2); }
   margin-right: auto;
   color: var(--color-blue);
 }
-/* Magnetic wordmark. No transition while the pointer drives the letters,
-   so they track it exactly; the overshoot curve only runs on the way back. */
-.wm-letter { display: inline-block; will-change: transform; }
-.wm-letter.wm-springing { transition: transform 0.55s cubic-bezier(0.22, 1.4, 0.36, 1); }
+/* Letters split for the decode and magnetic effects. No transition while
+   the pointer drives them, so they track it exactly; the overshoot curve
+   only runs on the way back. */
+.tfx-letter { display: inline-block; will-change: transform; }
+.tfx-letter.tfx-springing { transition: transform 0.55s cubic-bezier(0.22, 1.4, 0.36, 1); }
 .masthead nav { display: flex; gap: clamp(16px, 4vw, 32px); flex-wrap: wrap; }
 .masthead a.microlabel { color: var(--color-neutral-700); }
 .masthead a.microlabel:hover { color: var(--color-accent-2); }
