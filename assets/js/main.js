@@ -136,18 +136,43 @@ function setUpSentenceForm() {
 }
 
 function setUpMandateCards() {
-  document.querySelectorAll('.mandate-card').forEach((card) => {
-    const toggle = () => {
-      const flipped = card.classList.toggle('flipped');
-      card.setAttribute('aria-expanded', String(flipped));
-    };
-    card.addEventListener('click', toggle);
+  const track = document.querySelector('[data-carousel]');
+  const cards = Array.from(document.querySelectorAll('.mandate-card'));
+  if (!track || !cards.length) return;
+
+  function clear() {
+    cards.forEach((c) => {
+      c.classList.remove('chosen');
+      c.setAttribute('aria-expanded', 'false');
+    });
+    track.classList.remove('has-choice');
+  }
+
+  function choose(card) {
+    const alreadyChosen = card.classList.contains('chosen');
+    clear();
+    if (alreadyChosen) return;
+    card.classList.add('chosen');
+    card.setAttribute('aria-expanded', 'true');
+    track.classList.add('has-choice');
+    card.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => choose(card));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggle();
+        choose(card);
       }
     });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.mandate-card')) clear();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') clear();
   });
 }
 
