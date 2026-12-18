@@ -84,10 +84,13 @@ function setUpSentenceForm() {
 
     const field = step.querySelector('.sf-field');
     if (field) sizeField(field);
+    // The last step holds the submit button rather than a blank, and it has
+    // to be focusable the same way or Tab skips straight past it to the footer.
+    const target = field || step.querySelector('button');
     // Focus moves at once rather than after the words finish arriving: the
     // step is revealed by a blur, so waiting means stealing focus back from
     // wherever the browser has already sent it.
-    if (moveFocus && field) field.focus({ preventScroll: true });
+    if (moveFocus && target) target.focus({ preventScroll: true });
   }
 
   function advance(step, moveFocus) {
@@ -173,6 +176,12 @@ function setUpProofAutoScroll() {
   }
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Nothing will scroll, and the list is clipped to three items, so show
+    // them all instead of stranding the rest out of view.
+    el.style.maxHeight = 'none';
+    el.style.overflowY = 'visible';
+    const duplicate = el.querySelectorAll('.scroll-track')[1];
+    if (duplicate) duplicate.hidden = true;
     updateActiveItem();
     return;
   }

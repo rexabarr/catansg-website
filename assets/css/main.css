@@ -178,7 +178,10 @@ h2 {
 @media (max-width: 760px) {
   .ledger .opt { display: none; }
 }
-.note { margin: 22px 0 0; font-size: 12px; color: var(--color-neutral-700); max-width: 52ch; }
+.note { margin: 22px 0 0; font-size: 12px; line-height: 1.6; color: var(--color-neutral-700); max-width: 52ch; }
+/* The article disclaimer sits under the body text and should share its
+   measure rather than wrapping at the much narrower note width. */
+.article-note { max-width: 68ch; margin-top: clamp(32px, 4vw, 48px); }
 
 /* Mandates — quad grid */
 #mandates > .microlabel {
@@ -498,14 +501,21 @@ footer.site-footer .push-right { margin-left: auto; }
 }
 .back-link { display: inline-block; margin-bottom: clamp(20px, 3vw, 32px); }
 .prose { max-width: 68ch; font-size: 15px; line-height: 1.75; color: var(--color-neutral-800); }
-.prose h2 { margin-top: clamp(32px, 4vw, 48px); }
+/* Headings inherit the prose line-height and the global h2's zero margin,
+   which left an h2 clamped onto its first paragraph while the lesser h3
+   had room to breathe. */
+.prose h2 {
+  margin: clamp(32px, 4vw, 48px) 0 0.5em;
+  line-height: 1.25;
+}
 .prose h3 {
   font-family: var(--font-heading);
   font-weight: 400;
   color: var(--color-text);
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.35;
   letter-spacing: -0.01em;
-  margin: clamp(32px, 4vw, 48px) 0 0.6em;
+  margin: clamp(28px, 3.2vw, 38px) 0 0.5em;
 }
 .prose h4 {
   font-family: var(--font-heading);
