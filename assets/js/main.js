@@ -265,12 +265,31 @@ function wireWaitlistForm() {
 
   const statusEl = form.querySelector('.form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const RECEIVED = 'Received. Rex Barr Jr. reviews all entries, and you will get a reply by email.';
+  const readyAt = Date.now();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
 
-    const payload = Object.fromEntries(new FormData(form).entries());
+    const data = new FormData(form);
+
+    // A filled honeypot, or a form completed faster than any person could
+    // type eight answers, means a bot. Show the usual confirmation so it
+    // learns nothing, and send nothing on.
+    const trap = String(data.get('website') || '').trim();
+    if (trap || Date.now() - readyAt < 3000) {
+      form.reset();
+      form.querySelectorAll('.sf-field').forEach((f) => f.dispatchEvent(new Event('input')));
+      if (statusEl) {
+        statusEl.textContent = RECEIVED;
+        statusEl.className = 'form-status success';
+      }
+      return;
+    }
+    data.delete('website');
+
+    const payload = Object.fromEntries(data.entries());
 
     submitBtn.disabled = true;
     if (statusEl) {
@@ -291,7 +310,7 @@ function wireWaitlistForm() {
       // was typed, so re-measure them.
       form.querySelectorAll('.sf-field').forEach((f) => f.dispatchEvent(new Event('input')));
       if (statusEl) {
-        statusEl.textContent = 'Received. Rex Barr Jr. reviews all entries, and you will get a reply by email.';
+        statusEl.textContent = RECEIVED;
         statusEl.className = 'form-status success';
       }
     } catch (err) {

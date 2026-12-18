@@ -12,8 +12,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://catansg.com/owners-thoughts/investing-without-a-broker/">
 <meta property="og:site_name" content="Catan Strategy Group">
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261218">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218b">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261218b">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "297085e4953f4850bd93b36ed565a3b2"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -31,10 +31,44 @@
 
 <main id="main" class="shell">
   <a class="back-link microlabel" href="/owners-thoughts/">← Back to Owners' Thoughts</a>
-  <div class="page-hero" data-article-hero>
-    <p class="microlabel">Loading…</p>
+  <div class="page-hero">
+    <p class="microlabel">Investing</p>
+    <h1>Investing Without a Broker</h1>
+    <div class="article-meta">
+      <span><time datetime="2026-09-01">Sep 1, 2026</time></span>
+      <span>3 min read</span>
+      <span>RB</span>
+    </div>
   </div>
-  <div class="prose" data-article-body></div>
+  <div class="prose">
+<p>Business owners start making money, and the natural next step is what to do with it. A few of them land on what I think is the right answer: investing. The idea is simple. Take the money earned in the business and have it work for you, year over year, making a 10%+ gain. The trouble starts when people begin to think one of two things: they want more than 10%, or they can't do it themselves because it's too complicated.</p>
+
+<h2>"I want more than 10%"</h2>
+
+<p>The truth is, you usually get more than 10%. In fact, 11 of the past 15 years you would have earned more than 10%, 6 of those years at least 20%, and 2 years more than 30%. So the idea that an index fund caps your returns and leaves you stuck at the average is just wrong. Do you miss out on the meteoric rise of an Nvidia? Yes. But you already have a business. You're not investing to get rich quick. You're investing so that 15 or 20 years from now, when you actually need the money, your investments make more than you bring home in profit.</p>
+
+<h2>"It's too complicated"</h2>
+
+<p>Running a successful business is a hundred times more complicated than signing up for a brokerage account and setting an autodraft for a monthly amount. It's literally easier than getting concert tickets or ordering DoorDash. You don't have to know anything about the stock market as a whole to own the whole market.</p>
+
+<h2>What I'm actually suggesting: index investing</h2>
+
+<p>Index investing is like going to the supermarket. Instead of owning a single bread company on the shelf, you own the entire shelf. If bread sales rise, you benefit, not as much as the person who owns the leading bread company, but more than the people who picked the wrong one. And over time, as the leading company changes, it doesn't matter to you, because you own all of them collectively. If one brand gets recalled, the other brands pick up those sales, and since you own the whole shelf, so do you.</p>
+
+<p>Admitting you know nothing about investing is exactly why you should invest this way: you're only betting that the market, over time, goes one direction. Up. As you learn more and your funds grow, you might want to take on additional risk, but to get started, indexing is the way to go.</p>
+
+<h2>Be careful who you let manage it</h2>
+
+<p>"Letting the experts do it for you" is the pitch you'll get from your bank's investment arm, or from someone who knows someone who's "good" at investing. There are only two questions worth asking anyone who claims they can beat the market: show me your last 15 years of returns, year by year, and show me your fee for each of those years. If they can't give you that in two simple columns, they're full of it. If they do, take their yearly returns, subtract their fees, and put the result side by side with VOO.</p>
+
+<p>99% of brokers and investing firms lose to VOO over a 15-year period. So you're paying someone to hand you a worse number, and making less, all because they sound educated, have nice marketing, or once took you to an event with unbelievable seats. Ask yourself how they're paying for that. It's with other people's money.</p>
+
+<h2>What I'd actually do</h2>
+
+<p>Sign up for a Vanguard or Charles Schwab brokerage account. Set up a monthly deposit and buy VTI, essentially every investable stock in the market, or VOO, the biggest companies in the market (they monitor and adjust those companies for you based on performance). Start with 5% of your business profit and see where you are a year from now.</p>
+
+<p>If you've read this far, it tells me two things: you care about your wealth, and you're capable of doing this yourself.</p>
+  </div>
   <p class="note article-note">This article is Rex Barr's general opinion, written for business owners. It is not financial, tax, legal or investment advice, and it does not account for your circumstances. See our <a href="/terms/">Terms</a>.</p>
 </main>
 
@@ -43,33 +77,5 @@
   <span class="microlabel push-right"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
 </footer>
 
-<script src="/assets/js/supabase.js?v=20261218"></script>
-<script src="/assets/js/supabase-client.js?v=20261218"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', async () => {
-    const heroEl = document.querySelector('[data-article-hero]');
-    const bodyEl = document.querySelector('[data-article-body]');
-
-    const slug = location.pathname.split('/').filter(Boolean).pop();
-    const post = await fetchPostBySlug(slug);
-
-    if (!post) {
-      heroEl.innerHTML = '<p class="microlabel">Not found</p><h1>This article is not published yet.</h1>';
-      document.title = "Owners' Thoughts — Catan Strategy Group";
-      return;
-    }
-
-    document.title = post.title + " — Owners' Thoughts — Catan Strategy Group";
-    heroEl.innerHTML = `
-      <p class="microlabel">${post.tag || ''}</p>
-      <h1>${post.title}</h1>
-      <div class="article-meta">
-        <span>${post.published_at ? new Date(post.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>
-        <span>${post.read_time || ''}</span>
-        <span>RB</span>
-      </div>`;
-    bodyEl.innerHTML = post.body_html || '';
-  });
-</script>
 </body>
 </html>

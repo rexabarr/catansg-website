@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://catansg.com/owners-thoughts/">
 <meta property="og:site_name" content="Catan Strategy Group">
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261218">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218b">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261218b">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "297085e4953f4850bd93b36ed565a3b2"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -36,8 +36,43 @@
     <h1>Practical advice for small business owners</h1>
     <p class="prose" style="margin-top: clamp(14px, 2vw, 20px); max-width: 56ch;">Practical guidance on hiring, wealth, succession, and running the business, written by Rex Barr.</p>
   </div>
-  <ul class="thoughts-list" data-thoughts-index>
-    <li class="microlabel">Loading…</li>
+  <ul class="thoughts-list">
+    <li>
+      <h2><a class="title" href="/owners-thoughts/family-business-succession-passing-business-to-child/">Is My Child Actually Ready to Take Over the Business, or Am I Being a Bad Parent by Saying No?</a></h2>
+      <div class="thoughts-meta microlabel">
+        <span>Succession</span>
+        <span><time datetime="2026-09-10">Sep 10, 2026</time></span>
+        <span>4 min read</span>
+      </div>
+      <p class="prose thoughts-excerpt">Three unconventional tests Rex Barr uses with clients to find out if a child is really ready to run the family business, before handing over the keys.</p>
+    </li>
+    <li>
+      <h2><a class="title" href="/owners-thoughts/how-many-candidates-before-you-hire/">How Many Unqualified Candidates Should You Interview Before You Just Hire Someone?</a></h2>
+      <div class="thoughts-meta microlabel">
+        <span>Hiring</span>
+        <span><time datetime="2026-09-08">Sep 8, 2026</time></span>
+        <span>2 min read</span>
+      </div>
+      <p class="prose thoughts-excerpt">At a minimum, fifty. Three things that actually work when you're hiring office administrators in a tight, unforgiving labor market.</p>
+    </li>
+    <li>
+      <h2><a class="title" href="/owners-thoughts/build-wealth-outside-your-business/">How Does a Business Owner Who Earns $200K in Revenue Actually Build Wealth Outside Their Business?</a></h2>
+      <div class="thoughts-meta microlabel">
+        <span>Wealth</span>
+        <span><time datetime="2026-09-05">Sep 5, 2026</time></span>
+        <span>4 min read</span>
+      </div>
+      <p class="prose thoughts-excerpt">Not real estate. Not a second business. Rex Barr's unfiltered list of what actually builds wealth once the business itself is working.</p>
+    </li>
+    <li>
+      <h2><a class="title" href="/owners-thoughts/investing-without-a-broker/">Investing Without a Broker</a></h2>
+      <div class="thoughts-meta microlabel">
+        <span>Investing</span>
+        <span><time datetime="2026-09-01">Sep 1, 2026</time></span>
+        <span>3 min read</span>
+      </div>
+      <p class="prose thoughts-excerpt">Index funds, a $10,000-a-year habit, and two questions that expose almost every financial advisor.</p>
+    </li>
   </ul>
 </main>
 
@@ -46,42 +81,5 @@
   <span class="microlabel push-right"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
 </footer>
 
-<script src="/assets/js/supabase.js?v=20261218"></script>
-<script src="/assets/js/supabase-client.js?v=20261218"></script>
-<script>
-  function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str || '';
-    return div.innerHTML;
-  }
-
-  function formatDate(iso) {
-    if (!iso) return '';
-    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  }
-
-  document.addEventListener('DOMContentLoaded', async () => {
-    const container = document.querySelector('[data-thoughts-index]');
-    const posts = await fetchPublishedPosts();
-    if (!posts.length) {
-      container.innerHTML = '<li class="microlabel">Nothing published yet.</li>';
-      return;
-    }
-    container.innerHTML = posts
-      .map(
-        (post) => `
-          <li>
-            <h2><a class="title" href="/owners-thoughts/${post.slug}/">${escapeHtml(post.title)}</a></h2>
-            <div class="thoughts-meta microlabel">
-              <span>${escapeHtml(post.tag)}</span>
-              <span>${formatDate(post.published_at)}</span>
-              <span>${escapeHtml(post.read_time)}</span>
-            </div>
-            <p class="prose" style="margin-top: 12px; max-width: 62ch;">${escapeHtml(post.excerpt)}</p>
-          </li>`
-      )
-      .join('');
-  });
-</script>
 </body>
 </html>

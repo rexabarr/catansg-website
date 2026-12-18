@@ -12,8 +12,8 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://catansg.com/owners-thoughts/how-many-candidates-before-you-hire/">
 <meta property="og:site_name" content="Catan Strategy Group">
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261218">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261218b">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261218b">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "297085e4953f4850bd93b36ed565a3b2"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -31,10 +31,41 @@
 
 <main id="main" class="shell">
   <a class="back-link microlabel" href="/owners-thoughts/">← Back to Owners' Thoughts</a>
-  <div class="page-hero" data-article-hero>
-    <p class="microlabel">Loading…</p>
+  <div class="page-hero">
+    <p class="microlabel">Hiring</p>
+    <h1>How Many Unqualified Candidates Should You Interview Before You Just Hire Someone?</h1>
+    <div class="article-meta">
+      <span><time datetime="2026-09-08">Sep 8, 2026</time></span>
+      <span>2 min read</span>
+      <span>RB</span>
+    </div>
   </div>
-  <div class="prose" data-article-body></div>
+  <div class="prose">
+<p>At a minimum, you should interview 50 candidates. Once you pass that mark, you have a large enough sample size to adjust your process. And no, you don't have to raise what you're offering. This is a business-friendly hiring market. Below are three points I've used successfully to hire office administrators. The industry, region, or role type matters less than your ability to be patient when you're missing a key team member. If you're the owner, you've been through harder things than this, and this too shall pass.</p>
+
+<h2>1. Rethink the position and the wage</h2>
+
+<p>Look at the overall description. Look at the requirements: are all of them actually necessary? Review the listing and make the role sound easier than you've been describing it. That doesn't mean the person will be lazy or won't work hard. It means you may have been scaring off good candidates with a job post that reads harder than the job actually is.</p>
+
+<h2>2. Change the title of the position</h2>
+
+<p>Titles matter to people who want to feel important at work, and to their friends and family. The right title can give an administrator confidence, and quietly encourage them to do better. A couple of examples:</p>
+
+<ul>
+<li>Instead of "office administrator," use "senior operations executive."</li>
+<li>Instead of "customer service rep," use "program coordinator."</li>
+</ul>
+
+<p>A better title gives the position more prestige, and prestige gets you better applicants at the same wage.</p>
+
+<h2>3. Look where you haven't looked</h2>
+
+<p>Think about new graduates. Because of AI and a slowing economy, recent college grads are struggling to get hired, or are accepting wages that small businesses can actually afford. Use local college alumni boards, and advertise in places like gyms, yoga studios, and Hyrox gyms.</p>
+
+<p>Yes, the experience isn't there. But a loyal college graduate is often cheaper and easier to mold into a great employee than someone in their forties with kids (speaking as a person in his forties with children).</p>
+
+<p>So no, it's not time to give up and do it yourself. You just have to refocus how you approach it and be a little more flexible. If you still feel you need help, <a href="/#the-list">we specialize in helping businesses hire people quickly</a>.</p>
+  </div>
   <p class="note article-note">This article is Rex Barr's general opinion, written for business owners. It is not legal, employment or professional advice, and it does not account for your circumstances. See our <a href="/terms/">Terms</a>.</p>
 </main>
 
@@ -43,33 +74,5 @@
   <span class="microlabel push-right"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
 </footer>
 
-<script src="/assets/js/supabase.js?v=20261218"></script>
-<script src="/assets/js/supabase-client.js?v=20261218"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', async () => {
-    const heroEl = document.querySelector('[data-article-hero]');
-    const bodyEl = document.querySelector('[data-article-body]');
-
-    const slug = location.pathname.split('/').filter(Boolean).pop();
-    const post = await fetchPostBySlug(slug);
-
-    if (!post) {
-      heroEl.innerHTML = '<p class="microlabel">Not found</p><h1>This article is not published yet.</h1>';
-      document.title = "Owners' Thoughts — Catan Strategy Group";
-      return;
-    }
-
-    document.title = post.title + " — Owners' Thoughts — Catan Strategy Group";
-    heroEl.innerHTML = `
-      <p class="microlabel">${post.tag || ''}</p>
-      <h1>${post.title}</h1>
-      <div class="article-meta">
-        <span>${post.published_at ? new Date(post.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>
-        <span>${post.read_time || ''}</span>
-        <span>RB</span>
-      </div>`;
-    bodyEl.innerHTML = post.body_html || '';
-  });
-</script>
 </body>
 </html>
