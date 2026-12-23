@@ -17,8 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/source-serif-4-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=20261223a">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261223a">
+<link rel="stylesheet" href="/assets/css/fonts.css?v=20261223b">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261223b">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "297085e4953f4850bd93b36ed565a3b2"}'></script><!-- End Cloudflare Web Analytics -->
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -296,67 +296,65 @@
         <a href="tel:8323494739">(832) 349-4739</a>
       </div>
     </div>
-    <form class="card-form" id="waitlist-form" data-sentence-form>
-      <p class="sentence">
-        <span class="sf-step">
-          <span class="sf-words">I'm</span>
-          <input class="sf-field" type="text" id="f-name" name="name" required autocomplete="name" aria-label="Your name" placeholder="your name"><span class="sf-tail">,</span>
-        </span>
-        <span class="sf-step">
-          <span class="sf-words">and I run</span>
-          <input class="sf-field" type="text" id="f-business" name="business" required autocomplete="organization" aria-label="Your business" placeholder="your business"><span class="sf-tail">.</span>
-        </span>
-        <span class="sf-step">
-          <span class="sf-words">We're in</span>
-          <select class="sf-field" id="f-sector" name="sector" required aria-label="Your industry">
-            <option value="" disabled selected>choose an industry</option>
-            <option value="Real Estate">real estate</option>
-            <option value="Logistics">logistics</option>
-            <option value="Education">education</option>
-            <option value="Health Care">health care</option>
-            <option value="Non Profits">non profits</option>
-            <option value="Politics">politics</option>
-            <option value="Home Services">home services</option>
-            <option value="Other">something else</option>
-          </select><span class="sf-tail">,</span>
-        </span>
-        <span class="sf-step">
-          <span class="sf-words">based in</span>
-          <input class="sf-field" type="text" id="f-location" name="location" aria-label="Where you are based" placeholder="city, country"><span class="sf-tail">.</span>
-        </span>
-        <span class="sf-step">
-          <span class="sf-words">I want help with</span>
-          <select class="sf-field" id="f-service" name="service" required aria-label="What you want help with">
-            <option value="" disabled selected>choose one</option>
-            <option value="Staffing">staffing</option>
-            <option value="Systems">systems</option>
-            <option value="Exit Prep">exit prep</option>
-            <option value="Community Persuasion">community persuasion</option>
-            <option value="Revenue Generation">revenue generation</option>
-            <option value="Not sure yet">something else</option>
-          </select><span class="sf-tail">.</span>
-        </span>
-        <span class="sf-step sf-step--block">
-          <span class="sf-words">Here's the issue:</span>
-          <textarea class="sf-field sf-field--area" id="f-why" name="why_now" rows="3" aria-label="The issue" placeholder="What is going on, and why it matters to get this done now."></textarea>
-        </span>
-        <span class="sf-step">
-          <span class="sf-words">Reach me at</span>
-          <input class="sf-field" type="email" id="f-email" name="email" required autocomplete="email" aria-label="Your email" placeholder="you@company.com"><span class="sf-tail">.</span>
-        </span>
-        <span class="sf-step">
-          <span class="sf-words">I heard about you from</span>
-          <input class="sf-field" type="text" id="f-referred" name="referred_by" aria-label="Who told you about us, optional" placeholder="someone, or skip this"><span class="sf-tail">.</span>
-        </span>
-      </p>
+    <form id="waitlist-form">
+      <div class="sheet">
+        <div class="cell">
+          <input type="text" id="f-name" name="name" placeholder=" " required autocomplete="name">
+          <label for="f-name">Your name</label>
+        </div>
+        <div class="cell">
+          <input type="text" id="f-business" name="business" placeholder=" " required autocomplete="organization">
+          <label for="f-business">Business name</label>
+        </div>
+        <div class="cell">
+          <input type="email" id="f-email" name="email" placeholder=" " required autocomplete="email">
+          <label for="f-email">Email</label>
+        </div>
+        <div class="cell">
+          <input type="text" id="f-location" name="location" placeholder=" " autocomplete="address-level2">
+          <label for="f-location">City (optional)</label>
+        </div>
+        <div class="cell">
+          <select id="f-sector" name="sector" required>
+            <option value="" disabled selected></option>
+            <option value="Real Estate">Real estate</option>
+            <option value="Logistics">Logistics</option>
+            <option value="Education">Education</option>
+            <option value="Health Care">Health care</option>
+            <option value="Non Profits">Non profits</option>
+            <option value="Politics">Politics</option>
+            <option value="Home Services">Home services</option>
+            <option value="Other">Something else</option>
+          </select>
+          <label for="f-sector">Industry</label>
+        </div>
+        <div class="cell">
+          <select id="f-service" name="service" required>
+            <option value="" disabled selected></option>
+            <option value="Staffing">Staffing</option>
+            <option value="Systems">Systems</option>
+            <option value="Exit Prep">Exit prep</option>
+            <option value="Community Persuasion">Community persuasion</option>
+            <option value="Revenue Generation">Revenue generation</option>
+            <option value="Not sure yet">Something else</option>
+          </select>
+          <label for="f-service">I need help with</label>
+        </div>
+        <div class="cell cell--wide">
+          <textarea id="f-why" name="why_now" rows="3" placeholder=" "></textarea>
+          <label for="f-why">What is the issue? (optional)</label>
+        </div>
+        <div class="cell cell--wide">
+          <input type="text" id="f-referred" name="referred_by" placeholder=" ">
+          <label for="f-referred">Who referred you? (optional)</label>
+        </div>
+        <button class="sheet-send" type="submit">Request our help</button>
+      </div>
       <div class="hp-field" aria-hidden="true">
         <label for="f-website">Website</label>
         <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
-      <div class="sf-step sf-step--footer">
-        <button class="btn-primary" type="submit">Request our help</button>
-        <p class="fineprint">Rex Barr Jr. reviews all entries. By sending this, you agree we may store your details and contact you about your inquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
-      </div>
+      <p class="fineprint">Rex Barr Jr. reviews all entries. By sending this, you agree we may store your details and contact you about your inquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
       <p class="form-status" role="status"></p>
     </form>
   </section>
@@ -369,7 +367,7 @@
   <span class="microlabel push-right"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
 </footer>
 
-<script src="/assets/js/main.js?v=20261223a"></script>
-<script src="/assets/js/type-effects.js?v=20261223a"></script>
+<script src="/assets/js/main.js?v=20261223b"></script>
+<script src="/assets/js/type-effects.js?v=20261223b"></script>
 </body>
 </html>

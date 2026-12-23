@@ -10,6 +10,7 @@
      reserved for rules, bars and markers; text uses the deeper one. */
   --color-accent: #b0843a;
   --color-accent-2: #8f6317;
+  --color-error: #9b2c1f;
   --color-link: var(--color-blue);
   --color-neutral-600: #6b6860;
   --color-neutral-700: #57544d;
@@ -405,120 +406,111 @@ h2 {
   padding-bottom: clamp(48px, 8vw, 120px);
 }
 .enquire h2 { margin-top: 12px; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; }
-.enquire .lede { font-size: 16px; color: var(--color-neutral-800); max-width: 40ch; margin: clamp(16px, 2vw, 24px) 0; }
-.enquire .contactline { display: grid; gap: 4px; font-size: 16px; margin-top: clamp(12px, 1.5vw, 18px); }
-form.card-form { display: grid; gap: 20px; align-content: start; }
-.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; }
-label {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-neutral-700);
-  margin-bottom: 6px;
-}
-.input, select.input, textarea.input {
-  background: var(--color-surface);
+.enquire .lede { font-size: 17px; color: var(--color-neutral-800); max-width: 40ch; margin: clamp(16px, 2vw, 24px) 0; }
+.enquire .contactline { display: grid; gap: 4px; font-size: 17px; margin-top: clamp(12px, 1.5vw, 18px); }
+.fineprint { font-size: 17px; line-height: 1.5; color: var(--color-neutral-700); margin: 18px 0 0; }
+.form-status { font-size: 17px; margin: 14px 0 0; }
+.form-status.success { color: var(--color-accent-2); }
+.form-status.error { color: var(--color-error); }
+
+/* Request form: one ruled sheet, like the engagements ledger. The grid gap
+   shows the sheet's own colour through as hairlines between the cells. */
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(245px, 34%)), 1fr));
+  gap: 1px;
+  background: var(--rule-field);
   border: 1px solid var(--rule-field);
-  border-radius: 2px;
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 14px;
-  padding: 11px 12px;
-  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
 }
-.input::placeholder { color: var(--color-neutral-700); }
-.input:hover { border-color: var(--gold-rule); }
-textarea.input { min-height: 96px; resize: vertical; }
-select.input { color-scheme: light; }
-select.input option { color: var(--color-text); background: var(--color-surface); }
-.btn-primary {
+.cell { position: relative; background: var(--color-surface); }
+.cell--wide, .sheet-send { grid-column: 1 / -1; }
+.cell input, .cell select, .cell textarea {
+  display: block;
+  width: 100%;
+  height: 72px;
+  margin: 0;
+  padding: 34px 18px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-blue);
+  font: 19px/1.4 var(--font-body);
+  outline: 2px solid transparent; /* visible in forced-colors mode */
+  outline-offset: -2px;
+}
+.cell textarea { height: auto; min-height: 124px; resize: vertical; field-sizing: content; }
+.cell select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f3a5f' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
+}
+.cell select option { color: var(--color-text); background: var(--color-surface); }
+/* The label rests where the answer goes, then moves up without shrinking:
+   nothing in the form drops below 17px. */
+.cell label {
+  position: absolute;
+  top: 24px;
+  left: 18px;
+  right: 18px;
+  font-size: 17px;
+  line-height: 24px;
+  white-space: nowrap;
+  color: var(--color-neutral-700);
+  pointer-events: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.cell :is(input, textarea):not(:placeholder-shown) + label,
+.cell:focus-within label,
+.cell :is(input, textarea):autofill + label,
+.cell select:valid + label { transform: translateY(-16px); }
+/* Keeps typed lines from running under the raised label when scrolled. */
+.cell textarea { border-top: 34px solid transparent; padding-top: 0; background-clip: padding-box; }
+/* The same gold rule that marks the figures at the top of the page. */
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.25s ease;
+}
+.cell:focus-within::before { transform: scaleY(1); }
+.cell:focus-within label { color: var(--color-accent-2); }
+.cell:has(:user-invalid)::before { background: var(--color-error); transform: scaleY(1); }
+.cell:has(:user-invalid) label { color: var(--color-error); }
+.sheet-send {
+  min-height: 68px;
+  padding: 0 18px;
+  border: 0;
   background: var(--color-blue);
   color: var(--color-bg);
-  border: none;
-  border-radius: 2px;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 15px 24px;
-  justify-self: start;
+  font: 19px var(--font-body);
+  text-align: left;
   cursor: pointer;
-  font-family: var(--font-body);
+  transition: background-color 0.2s ease;
 }
-.btn-primary:hover { background: var(--color-blue-hover); }
-.btn-primary:active { background: var(--color-blue-active); }
-.btn-primary:disabled { opacity: 0.6; cursor: default; }
-.fineprint { font-size: 13px; color: var(--color-neutral-700); margin: 0; }
-.form-status { font-size: 16px; margin: 0; }
-.form-status.success { color: var(--color-accent-2); }
-.form-status.error { color: var(--color-neutral-800); }
+.sheet-send:hover { background: var(--color-blue-hover); }
+.sheet-send:active { background: var(--color-blue-active); }
+.sheet-send:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -6px; }
+.sheet-send:disabled { opacity: 0.6; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .cell label, .cell::before { transition: none; }
+}
+@media (max-width: 480px) {
+  .cell input, .cell select { height: 66px; padding-top: 32px; padding-bottom: 6px; }
+  .cell label { top: 21px; }
+}
 
-/* Sentence form — the enquiry reads as one sentence that writes itself */
-.sentence {
-  margin: 0;
-  font-size: clamp(17px, 1.7vw, 21px);
-  line-height: 2.1;
-}
-.sf-step { display: inline; }
-.sf-step--block,
-.sf-step--footer { display: block; }
-.sf-step--block { margin-top: 12px; }
-.sf-step--footer { margin-top: 8px; }
-.sf-field {
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--color-blue);
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid var(--rule-field);
-  border-radius: 0;
-  padding: 0 2px;
-  min-width: 70px;
-  max-width: 100%;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.sf-field::placeholder { color: var(--color-neutral-700); font-style: italic; }
-.sf-field:hover { border-bottom-color: var(--color-blue); }
-.sf-field:focus { background: rgba(31, 58, 95, 0.06); border-bottom-color: var(--color-blue); }
-select.sf-field { cursor: pointer; color-scheme: light; }
-select.sf-field option { color: var(--color-text); background: var(--color-surface); }
-.sf-field--area {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
-  min-height: 90px;
-  padding: 10px 12px;
-  border: 1px solid var(--rule-field);
-  border-bottom-width: 2px;
-  border-radius: 2px;
-  background: var(--color-surface);
-  font-size: 16px; /* below 16px iOS zooms the page on focus */
-  line-height: 1.6;
-  resize: vertical;
-}
-.sf-mirror { position: absolute; top: -9999px; left: -9999px; visibility: hidden; white-space: pre; }
 /* Bait for form bots. Off-screen rather than display:none, which some of
    them skip; real visitors never see it or tab into it. */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-/* The reveal. Only applied once the script runs, so without JavaScript the
-   whole form is simply visible and usable. */
-.sf-ready .sf-step { display: none; }
-.sf-ready .sf-step.sf-on { display: inline; }
-.sf-ready .sf-step--block.sf-on,
-.sf-ready .sf-step--footer.sf-on { display: block; }
-@keyframes sf-arrive { from { opacity: 0; } to { opacity: 1; } }
-.sf-ready .sf-step.sf-on .sf-w,
-.sf-ready .sf-step.sf-on .sf-field,
-.sf-ready .sf-step.sf-on .sf-tail {
-  opacity: 0;
-  animation: sf-arrive 260ms ease forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .sf-ready .sf-step.sf-on .sf-w,
-  .sf-ready .sf-step.sf-on .sf-field,
-  .sf-ready .sf-step.sf-on .sf-tail { animation: none; opacity: 1; }
-}
 
 /* Owners' Thoughts preview — plain type list, no cards */
 .thoughts-list { list-style: none; margin: clamp(20px, 3vw, 34px) 0 0; padding: 0; display: grid; gap: clamp(22px, 3vw, 32px); }
@@ -572,9 +564,6 @@ footer.site-footer .push-right { margin-left: auto; }
     mask-image: linear-gradient(to bottom, black 0, black calc(100% - 28px), transparent 100%);
   }
 
-  /* Name/Business and Industry/Location were squeezing into cramped
-     narrow columns; give each field the full row on phone. */
-  .field-row { grid-template-columns: 1fr; }
 
   /* A little breathing room when the nav wraps to a second line. */
   .masthead nav { gap: 10px 14px; }
