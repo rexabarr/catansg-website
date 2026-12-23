@@ -10,6 +10,8 @@ Static site for Catan Strategy Group. Plain HTML/CSS/JS, no build step, deployed
 - `privacy/`, `terms/` — real legal copy, written December 2026. Not reviewed by an attorney.
 - `assets/css/main.css` — the whole design system (tokens, components, animations).
 - `assets/js/main.js` — form handling, carousel, scroll-reveal, and one read-only Supabase REST request for the hero figures.
+- `about/` — page about Rex Barr Jr., linked from article bylines.
+- `google586b66ecd8fb09ad.html` — proves site ownership to Google Search Console. **Never delete it.**
 - `assets/og.png` — the 1200x630 image shown when a link is shared.
 - `404.html` — served by GitHub Pages for any missing URL.
 - `contact/`, `category/`, `privacy-policy-and-terms-of-use/`, `what-to-look-for-…/`, `when-your-kids-…/`, `why-most-business-owners-…/` — redirects from old WordPress URLs that search engines still list. Safe to delete once they drop out of results.
@@ -26,7 +28,7 @@ Static site for Catan Strategy Group. Plain HTML/CSS/JS, no build step, deployed
 ## Still open
 
 - [ ] Attorney review of `/privacy/` and `/terms/`.
-- [ ] `practice_status.standing` and the fallback in `index.html` say "Until Jan 2027", and the label says "reviewed in 2026". Both need a manual update in January.
+- [ ] `practice_status.standing` and the fallback in `index.html` say "Until Jan 27, 2027", and the label says "reviewed in 2026". Update both when that date arrives.
 
 ## DNS (done September 2026, at Bluehost)
 
