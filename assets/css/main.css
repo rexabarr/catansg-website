@@ -66,8 +66,8 @@ a:hover { color: var(--color-accent-2); }
 
 .microlabel {
   margin: 0;
-  font-size: 10px;
-  letter-spacing: 0.3em;
+  font-size: 12px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-neutral-600);
 }
@@ -178,8 +178,8 @@ h2 {
 .ledger { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .ledger th {
   text-align: left;
-  font-size: 10px;
-  letter-spacing: 0.24em;
+  font-size: 12px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 400;
   color: var(--color-neutral-600);
@@ -188,7 +188,7 @@ h2 {
 }
 .ledger td {
   padding: 18px 20px 18px 0;
-  font-size: 14px;
+  font-size: 16px;
   border-bottom: 1px solid var(--rule-faint);
   vertical-align: baseline;
 }
@@ -197,13 +197,13 @@ h2 {
 @media (max-width: 760px) {
   .ledger .opt { display: none; }
 }
-.note { margin: 22px 0 0; font-size: 12px; line-height: 1.6; color: var(--color-neutral-700); max-width: 52ch; }
+.note { margin: 22px 0 0; font-size: 14px; line-height: 1.6; color: var(--color-neutral-700); max-width: 52ch; }
 /* The article disclaimer sits under the body text and should share its
    measure rather than wrapping at the much narrower note width. */
 .article-note { max-width: 68ch; margin-top: clamp(32px, 4vw, 48px); }
 
 /* Mandates — quad grid */
-#mandates > .microlabel {
+#mandates .microlabel {
   font-family: "Playfair Display", var(--font-heading), serif;
   font-style: italic;
   font-weight: 600;
@@ -319,6 +319,13 @@ h2 {
 .mandate-card-back {
   transform: rotateY(180deg);
 }
+/* The front is only a title, so say there is more behind it. */
+.mandate-card-front::after {
+  content: "Read more";
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--color-accent-2);
+}
 .mandate-card-back p {
   color: var(--color-neutral-800);
 }
@@ -363,22 +370,31 @@ h2 {
   line-height: 1.65;
 }
 .gate-yes .microlabel { color: var(--color-accent-2); }
-.gate-yes ul { font-size: 15px; color: var(--color-text); }
+.gate-yes ul { font-size: 16px; color: var(--color-text); }
 .gate-no .microlabel { color: var(--color-neutral-600); }
-.gate-no ul { font-size: 14px; color: var(--color-neutral-600); }
-.gate li {
+.gate-no ul { font-size: 16px; color: var(--color-neutral-600); }
+.gate.will-reveal li {
   opacity: 0;
   transform: translateY(12px);
   transition: opacity 780ms cubic-bezier(0.16, 0.84, 0.3, 1), transform 780ms cubic-bezier(0.16, 0.84, 0.3, 1);
 }
-.gate.revealed li { opacity: 1; transform: translateY(0); }
-.gate.revealed li:nth-child(2) { transition-delay: 120ms; }
-.gate.revealed li:nth-child(3) { transition-delay: 240ms; }
-.gate.revealed li:nth-child(4) { transition-delay: 360ms; }
+.gate.will-reveal.revealed li { opacity: 1; transform: translateY(0); }
+.gate.will-reveal.revealed li:nth-child(2) { transition-delay: 120ms; }
+.gate.will-reveal.revealed li:nth-child(3) { transition-delay: 240ms; }
+.gate.will-reveal.revealed li:nth-child(4) { transition-delay: 360ms; }
 
-@media (prefers-reduced-motion: reduce) {
-  .gate li { opacity: 1; transform: none; transition: none; }
+/* Common questions */
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(24px, 3vw, 40px) clamp(28px, 4vw, 64px);
+  margin-top: clamp(20px, 3vw, 34px);
 }
+.faq h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.faq p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--color-neutral-800); max-width: 60ch; }
+.faq a, .prose a, .note a, .fineprint a, .more a { text-decoration: underline; text-underline-offset: 3px; }
+.more { border-top: 1px solid var(--rule); margin: clamp(32px, 4vw, 48px) 0; padding-top: clamp(24px, 3vw, 32px); }
+.more ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; font-size: 17px; line-height: 1.45; }
 
 /* The list — waitlist form */
 .enquire {
@@ -388,9 +404,9 @@ h2 {
   padding-top: clamp(48px, 8vw, 120px);
   padding-bottom: clamp(48px, 8vw, 120px);
 }
-.enquire h2 { font-size: clamp(24px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; }
-.enquire .lede { font-size: 14px; color: var(--color-neutral-800); max-width: 40ch; margin: clamp(16px, 2vw, 24px) 0; }
-.enquire .contactline { display: grid; gap: 4px; font-size: 14px; margin-top: clamp(12px, 1.5vw, 18px); }
+.enquire h2 { margin-top: 12px; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.02em; max-width: 18ch; }
+.enquire .lede { font-size: 16px; color: var(--color-neutral-800); max-width: 40ch; margin: clamp(16px, 2vw, 24px) 0; }
+.enquire .contactline { display: grid; gap: 4px; font-size: 16px; margin-top: clamp(12px, 1.5vw, 18px); }
 form.card-form { display: grid; gap: 20px; align-content: start; }
 .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 20px; }
 label {
@@ -421,10 +437,10 @@ select.input option { color: var(--color-text); background: var(--color-surface)
   color: var(--color-bg);
   border: none;
   border-radius: 2px;
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 13px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 12px 22px;
+  padding: 15px 24px;
   justify-self: start;
   cursor: pointer;
   font-family: var(--font-body);
@@ -432,8 +448,8 @@ select.input option { color: var(--color-text); background: var(--color-surface)
 .btn-primary:hover { background: var(--color-blue-hover); }
 .btn-primary:active { background: var(--color-blue-active); }
 .btn-primary:disabled { opacity: 0.6; cursor: default; }
-.fineprint { font-size: 12px; color: var(--color-neutral-700); margin: 0; }
-.form-status { font-size: 14px; margin: 0; }
+.fineprint { font-size: 13px; color: var(--color-neutral-700); margin: 0; }
+.form-status { font-size: 16px; margin: 0; }
 .form-status.success { color: var(--color-accent-2); }
 .form-status.error { color: var(--color-neutral-800); }
 
@@ -476,7 +492,7 @@ select.sf-field option { color: var(--color-text); background: var(--color-surfa
   border-bottom-width: 2px;
   border-radius: 2px;
   background: var(--color-surface);
-  font-size: 15px;
+  font-size: 16px; /* below 16px iOS zooms the page on focus */
   line-height: 1.6;
   resize: vertical;
 }
@@ -546,7 +562,7 @@ footer.site-footer .push-right { margin-left: auto; }
   /* About a third of the next card stays in view, so it reads as a deck
      to swipe rather than a single card. The track is the section width
      less its side padding, not the full viewport. */
-  .quad { --card-w: 52vw; gap: 14px; }
+  .quad { --card-w: max(52vw, 195px); gap: 14px; }
 
   /* Mobile text wraps to 3 lines per item, but the ticker's height assumed
      2-line desktop items, so the last visible item was clipped mid-sentence.
@@ -561,18 +577,17 @@ footer.site-footer .push-right { margin-left: auto; }
   .field-row { grid-template-columns: 1fr; }
 
   /* A little breathing room when the nav wraps to a second line. */
-  .masthead nav { row-gap: 10px; }
+  .masthead nav { gap: 10px 14px; }
+  /* Keeps the menu to two lines on a phone. */
+  .masthead nav .microlabel { font-size: 11px; letter-spacing: 0.07em; }
 
   /* The Retained column is hidden at this width, so the sentence promising
      it would point at data that is not on the page. */
   .wide-only { display: none; }
-
-  /* Comfortable thumb target. */
-  .btn-primary { padding: 15px 24px; }
 }
 
 /* Simple page header used on privacy/terms/blog index/article pages */
-.page-hero { padding: clamp(48px, 6vw, 88px) 0 clamp(24px, 3vw, 40px); }
+.page-hero { padding: clamp(32px, 4vw, 56px) 0 clamp(24px, 3vw, 40px); }
 .page-hero h1 {
   font-family: var(--font-heading);
   font-size: clamp(32px, 4vw, 52px);
@@ -580,8 +595,8 @@ footer.site-footer .push-right { margin-left: auto; }
   letter-spacing: -0.02em;
   margin: clamp(14px, 2vw, 22px) 0 0;
 }
-.back-link { display: inline-block; margin-bottom: clamp(20px, 3vw, 32px); }
-.prose { max-width: 68ch; font-size: 15px; line-height: 1.75; color: var(--color-neutral-800); }
+.back-link { display: inline-block; margin-top: clamp(20px, 3vw, 32px); }
+.prose { max-width: 68ch; font-size: 17px; line-height: 1.75; color: var(--color-neutral-800); }
 /* Headings inherit the prose line-height and the global h2's zero margin,
    which left an h2 clamped onto its first paragraph while the lesser h3
    had room to breathe. */

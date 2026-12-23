@@ -9,8 +9,12 @@ Static site for Catan Strategy Group. Plain HTML/CSS/JS, no build step, deployed
 - Asset links carry `?v=<version>`. GitHub Pages serves them with a ten minute cache and no other busting, so **bump that version whenever you change a CSS or JS file**, or returning visitors run the old one against new markup.
 - `privacy/`, `terms/` — real legal copy, written December 2026. Not reviewed by an attorney.
 - `assets/css/main.css` — the whole design system (tokens, components, animations).
-- `assets/js/main.js` — form handling, scroll-reveal, Supabase hydration.
-- `assets/js/supabase-client.js` — read-only Supabase client (anon key) for blog/hero-figures fetches.
+- `assets/js/main.js` — form handling, carousel, scroll-reveal, and one read-only Supabase REST request for the hero figures.
+- `assets/og.png` — the 1200x630 image shown when a link is shared.
+- `404.html` — served by GitHub Pages for any missing URL.
+- `contact/`, `category/`, `privacy-policy-and-terms-of-use/`, `what-to-look-for-…/`, `when-your-kids-…/`, `why-most-business-owners-…/` — redirects from old WordPress URLs that search engines still list. Safe to delete once they drop out of results.
+- `<key>.txt` in the root — IndexNow key. After publishing or changing pages, POST their URLs to `https://api.indexnow.org/indexnow` so Bing (and tools built on it) recrawl them. Google does not use it.
+- When adding an article: copy an existing one, update its JSON-LD block and "More from" links, and add it to `sitemap.xml`.
 - `CNAME` — custom domain for GitHub Pages.
 
 ## Backend
@@ -19,15 +23,14 @@ Static site for Catan Strategy Group. Plain HTML/CSS/JS, no build step, deployed
 - **Spam protection**: the form carries an off-screen honeypot field (`website`) and rejects anything submitted within 3 seconds of load. Both are silent — a caught submission sees the normal confirmation and is never sent on.
 - **Make.com**: scenario "CSG website - waitlist form" (id `4913304`, team "Catan Strategy Group" / `425847`) — Custom Webhook → `json:CreateJSON` (safe escaping) → HTTP insert into Supabase `contacts` → email `info@catansg.com` via the existing `make@catansg.com` Microsoft connection. Active and tested end-to-end (including quotes/commas/newlines in free-text fields). The webhook URL is wired into `assets/js/main.js` as `MAKE_WEBHOOK_URL`.
 
-## Before this goes live on catansg.com
+## Still open
 
-- [ ] Confirm the "Projects under review" figure (currently 9, a placeholder) in `practice_status`.
-- [ ] Legal review of `/privacy/` and `/terms/`.
-- [ ] Point DNS at GitHub Pages (see the 4 A records + `www` CNAME below) and enable "Enforce HTTPS" once it propagates. **Do not touch the MX records** — email (`catansg-com.mail.protection.outlook.com`, Microsoft 365) is unrelated to this and must be left exactly as-is.
+- [ ] Attorney review of `/privacy/` and `/terms/`.
+- [ ] `practice_status.standing` and the fallback in `index.html` say "Until Jan 2027", and the label says "reviewed in 2026". Both need a manual update in January.
 
-## DNS cutover (do this at whichever registrar/DNS host manages catansg.com)
+## DNS (done September 2026, at Bluehost)
 
-Current A record points at the WordPress host (`66.235.200.145`). Replace it with GitHub Pages':
+The site's records:
 
 ```
 A     @     185.199.108.153

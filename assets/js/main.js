@@ -1,5 +1,9 @@
 const MAKE_WEBHOOK_URL = 'https://hook.us1.make.com/w7i4j382d7eg2rnvi4brdfghxqdkvhso';
 
+// The publishable key is public by design; RLS limits it to reading this row.
+const STATUS_URL = 'https://vuixqisulynzefymwykw.supabase.co/rest/v1/practice_status?id=eq.1&select=seats_occupied,seats_total,next_review,standing';
+const SUPABASE_KEY = 'sb_publishable_839RmDSKmdI8HFWVq8n1yw_v3IlgmeB';
+
 document.addEventListener('DOMContentLoaded', () => {
   setUpGateReveal();
   setUpProofAutoScroll();
@@ -189,7 +193,11 @@ function setUpMandateCards() {
     schedule();
   }
 
-  cards.forEach((card) => {
+  cards.forEach((card, i) => {
+    // A button's contents are not read out, so point at the description.
+    const text = card.querySelector('.mandate-card-back p');
+    text.id = 'expertise-' + i;
+    card.setAttribute('aria-describedby', text.id);
     card.addEventListener('click', () => choose(card));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -273,11 +281,14 @@ function setUpProofAutoScroll() {
     // them all instead of stranding the rest out of view.
     el.style.maxHeight = 'none';
     el.style.overflowY = 'visible';
-    const duplicate = el.querySelectorAll('.scroll-track')[1];
-    if (duplicate) duplicate.hidden = true;
     updateActiveItem();
     return;
   }
+
+  // A second copy makes the loop seamless.
+  const copy = track.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  el.append(copy);
 
   // Anything that moves on its own for more than five seconds needs a way to
   // stop it (WCAG 2.2.2). Hovering or focusing the list pauses it.
@@ -293,7 +304,14 @@ function setUpProofAutoScroll() {
   // round scrollTop to whole pixels, which silently eats a sub-pixel-per-frame
   // increment (0.2px += 0.2px rounds right back to the same integer forever).
   let pos = 0;
+  let visible = false;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !visible) requestAnimationFrame(step);
+    visible = entry.isIntersecting;
+  }).observe(el);
+
   function step() {
+    if (!visible) return;
     const loopPoint = track.offsetHeight; // height of one copy of the list
     if (loopPoint > 0 && !paused) {
       pos += 0.2;
@@ -303,7 +321,6 @@ function setUpProofAutoScroll() {
     updateActiveItem();
     requestAnimationFrame(step);
   }
-  requestAnimationFrame(step);
 }
 
 function setUpGateReveal() {
@@ -311,10 +328,7 @@ function setUpGateReveal() {
   if (!groups.length) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    groups.forEach((g) => g.classList.add('revealed'));
-    return;
-  }
+  if (prefersReduced) return;
 
   const observer = new IntersectionObserver(
     (entries, obs) => {
@@ -328,7 +342,11 @@ function setUpGateReveal() {
     { threshold: 0.3 }
   );
 
-  groups.forEach((g) => observer.observe(g));
+  // Hidden from here, not the stylesheet, so the lists show without JavaScript.
+  groups.forEach((g) => {
+    g.classList.add('will-reveal');
+    observer.observe(g);
+  });
 }
 
 function rollOdometer(el, text) {
@@ -373,6 +391,18 @@ function rollOdometer(el, text) {
       strip.style.transform = 'translateY(-' + Number(ch) * 10 + '%)';
     });
   });
+}
+
+// On any failure the figures already in the HTML stay as they are.
+async function fetchPracticeStatus() {
+  try {
+    const res = await fetch(STATUS_URL, { headers: { apikey: SUPABASE_KEY } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return (await res.json())[0] || null;
+  } catch (err) {
+    console.error('practice_status fetch failed', err);
+    return null;
+  }
 }
 
 async function hydrateHeroFigures() {
